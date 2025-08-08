@@ -51,7 +51,7 @@ const HeroSection = () => {
             Your small act of kindness can change someone's life. Join thousands
             of compassionate people making a difference.
           </p>
-          <a href="#donate" className="hero-donate-btn">
+          <a href="/signup" className="hero-donate-btn">
             <svg className="heart-icon" viewBox="0 0 24 24">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
                        2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 

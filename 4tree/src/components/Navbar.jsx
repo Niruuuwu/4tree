@@ -63,7 +63,7 @@ const Navbar = () => {
         </div>
 
         <div className="nav-buttons">
-          <Link to="/donate" className="btn btn-donate">Donate</Link>
+          <Link to="/signup" className="btn btn-donate">Donate</Link>
           <Link to="/login" className="btn btn-signin">Sign In</Link>
         </div>
 

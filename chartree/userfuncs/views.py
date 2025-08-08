@@ -36,7 +36,7 @@ def get_everything(request, slug):
     #
 
         user = customuser.objects.filter(slug=slug).first()
-        donations=donation.objects.filter(user=user)
+        donations=donation.objects.filter(user=user).order_by("-id")
         pendingApproval=donation.objects.filter(user=user,verified="Pending").count()
         acceptedDonations=donation.objects.filter(user=user,verified="Approved").count()
         dlist=[]
@@ -100,7 +100,7 @@ def getnotis(request,slug):
     
     user=customuser.objects.filter(slug=slug).first()
     
-    notis=notification.objects.filter(user=user)
+    notis=notification.objects.filter(user=user).order_by("-id")
     
     rlist=[]
     for r in notis:

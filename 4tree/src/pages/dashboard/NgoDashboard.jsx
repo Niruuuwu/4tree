@@ -1,122 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import './NgoDashboard.css';
+import { useParams } from 'react-router-dom';
 
 const NGODashboard = () => {
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [currentTab, setCurrentTab] = useState('overview');
-  const [requestIdCounter, setRequestIdCounter] = useState(6);
+
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [sortBy, setSortBy] = useState('date');
   const [filterStatus, setFilterStatus] = useState('all');
-
+  const [userData, setUserData] = useState({});
+  const { slug } = useParams()
   // Sample data for NGO requests
-  const [ngoRequests, setNgoRequests] = useState([
-    {
-      id: 1,
-      title: "Educational Books for Children",
-      categories: ["Books"],
-      quantity: 50,
-      urgency: "High",
-      description: "We need educational books for our literacy program serving 200+ children",
-      status: "Active",
-      createdDate: "2024-01-10",
-      responses: 12,
-      fulfilled: 30
-    },
-    {
-      id: 2,
-      title: "Winter Clothing Drive",
-      categories: ["Clothes"],
-      quantity: 100,
-      urgency: "High",
-      description: "Urgent need for winter clothes for homeless shelter residents",
-      status: "Active",
-      createdDate: "2024-01-08",
-      responses: 8,
-      fulfilled: 45
-    },
-    {
-      id: 3,
-      title: "Computer Equipment for Training",
-      categories: ["Electronics"],
-      quantity: 10,
-      urgency: "Medium",
-      description: "Need working computers for our skill development center",
-      status: "Completed",
-      createdDate: "2024-01-05",
-      responses: 5,
-      fulfilled: 10
-    },
-    {
-      id: 4,
-      title: "Kitchen Utensils for Community Kitchen",
-      categories: ["Utensils"],
-      quantity: 25,
-      urgency: "Low",
-      description: "Basic kitchen utensils needed for our community meal program",
-      status: "Active",
-      createdDate: "2024-01-12",
-      responses: 3,
-      fulfilled: 8
-    },
-    {
-      id: 5,
-      title: "Sports Equipment for Youth Program",
-      categories: ["Sports"],
-      quantity: 15,
-      urgency: "Medium",
-      description: "Sports equipment needed for our youth development program",
-      status: "Active",
-      createdDate: "2024-01-14",
-      responses: 6,
-      fulfilled: 5
-    }
-  ]);
+  const [ngoRequests, setNgoRequests] = useState([]);
 
-  const [notifications, setNotifications] = useState([
-    {
-      id: 1,
-      type: "response",
-      title: "New Response Received! 📝",
-      message: "Your winter clothing request received 3 new responses from donors.",
-      date: "2024-01-20",
-      read: false
-    },
-    {
-      id: 2,
-      type: "completed",
-      title: "Request Fulfilled! 🎉",
-      message: "Your computer equipment request has been completely fulfilled. Thank you to all donors!",
-      date: "2024-01-19",
-      read: false
-    },
-    {
-      id: 3,
-      type: "response",
-      title: "Donor Interest 💝",
-      message: "5 donors have shown interest in your educational books request.",
-      date: "2024-01-18",
-      read: true
-    },
-    {
-      id: 4,
-      type: "milestone",
-      title: "Milestone Reached! 🎯",
-      message: "Your winter clothing drive has reached 50% completion with 45 items fulfilled.",
-      date: "2024-01-17",
-      read: true
-    }
-  ]);
+  const [notifications, setNotifications] = useState([]);
+
 
   const categories = [
-    { id: "Books", label: "📚 Books" },
-    { id: "Clothes", label: "👕 Clothes" },
-    { id: "Electronics", label: "📱 Electronics" },
-    { id: "Utensils", label: "🍽️ Utensils" },
-    { id: "Toys", label: "🧸 Toys" },
+    { id: "Home Essentials", label: "🏠 Home Essentials" },
     { id: "Furniture", label: "🪑 Furniture" },
-    { id: "Sports", label: "⚽ Sports" },
-    { id: "Other", label: "📦 Other" }
+    { id: "Clothing & Footwear", label: "👕👟 Clothing & Footwear" },
+    { id: "Hygiene Essentials", label: "🧴🧼 Hygiene Essentials" },
+    { id: "Education Supplies", label: "📚✏️ Education Supplies" },
+    { id: "Childcare and Toys", label: "🧸🍼 Childcare and Toys" },
+    { id: "Medical Supplies", label: "💊🩹 Medical Supplies" },
+    { id: "Bedding & Shelter", label: "🛏️⛺ Bedding & Shelter" }
   ];
 
   const toggleProfileDropdown = () => {
@@ -125,8 +34,10 @@ const NGODashboard = () => {
 
   const handleLogout = () => {
     if (window.confirm('Are you sure you want to logout?')) {
-      alert('Thank you for your service to the community! See you soon! 🌟');
-      console.log('NGO logged out');
+      localStorage.removeItem('token');
+      alert('Thank you for using the EcoConnect NGO Registration Portal! See you soon! 🌟');
+      // Redirect to login page or handle logout logic
+      window.location.href = '/';
     }
   };
 
@@ -135,57 +46,141 @@ const NGODashboard = () => {
   };
 
   const toggleCategory = (category) => {
-    setSelectedCategories(prev => 
-      prev.includes(category) 
-        ? prev.filter(c => c !== category)
-        : [...prev, category]
+    setSelectedCategories(prev =>
+      prev.includes(category) ? [] : [category] // Only keep the selected category
     );
   };
 
-  const submitRequest = (event) => {
+  
+  const totalRequests = 0;
+  const activeRequests = 0;
+  const completedRequests = 0;
+
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  useEffect(() => {
+    async function fetchUserData() {
+      try {
+
+        const response = await fetch(`http://localhost:8000/api/ngo/${slug}/`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCookie('csrftoken'),
+          },
+
+        });
+
+        if (!response.ok) {
+          throw new Error("User not found");
+        }
+
+        const data = await response.json();
+        setUserData(data);
+        console.log(data);
+        setNotifications(data.notifications)
+        console.log(notifications)
+        setNgoRequests(data.requests)
+        const totalRequests = data.totalRequests;
+        const activeRequests = data.activeRequests;
+        const completedRequests = data.completeReqs;
+
+        console.log(data);
+      } catch (err) {
+        console.log(err.message);
+      }
+    }
+
+    fetchUserData();
+  }, []);
+
+  function getCSRFToken() {
+    const cookieValue = document.cookie
+      .split('; ')
+      .find(row => row.startsWith('csrftoken='))
+      ?.split('=')[1];
+    return cookieValue;
+  }
+
+  const submitRequest = async (event) => {
     event.preventDefault();
-    
+
     if (selectedCategories.length === 0) {
       alert('Please select at least one category!');
       return;
     }
-    
+
     const formData = new FormData(event.target);
     const title = formData.get('title');
     const quantity = formData.get('quantity');
-    const urgency = formData.get('urgency');
     const description = formData.get('description');
-    
-    if (!title || !quantity || !urgency || !description) {
+
+    if (!title || !quantity || !description) {
       alert('Please fill in all required fields!');
       return;
     }
-    
+
+
+
     const newRequest = {
-      id: requestIdCounter,
-      title,
-      categories: [...selectedCategories],
+
+      title: title,
+      categories: [selectedCategories[0]],
       quantity: parseInt(quantity),
-      urgency,
-      description,
-      status: 'Active',
-      createdDate: new Date().toISOString().split('T')[0],
-      responses: 0,
-      fulfilled: 0
+      description: description,
     };
-    
-    setNgoRequests(prev => [...prev, newRequest]);
-    setRequestIdCounter(prev => prev + 1);
-    
-    // Reset form
-    event.target.reset();
-    setSelectedCategories([]);
-    
-    alert('Request submitted successfully! Donors will be notified. 🎉');
+
+    try {
+      const response = await fetch(`http://localhost:8000/api/ngorequestscreate/${slug}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json', 
+          'X-CSRFToken': getCSRFToken(),
+        },
+
+        body: JSON.stringify(newRequest),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to submit donation');
+      }
+
+      const data = await response.json();
+
+      // Success handling
+      alert('Request submitted successfully! We will notify you if further devlopments are made. 🎉');
+
+      // Reset form
+      event.target.reset();
+      window.location.reload()
+
+      // Optional: Redirect or update UI
+      // window.location.href = '/donations/success';
+
+    } catch (error) {
+      console.error('Submission error:', error);
+      alert(`Error submitting donation: ${error.message}`);
+    }
+
+
   };
 
   const getStatusColor = (status) => {
-    switch(status) {
+    switch (status) {
       case 'Active': return 'blue';
       case 'Completed': return 'green';
       default: return 'gray';
@@ -193,7 +188,7 @@ const NGODashboard = () => {
   };
 
   const getUrgencyColor = (urgency) => {
-    switch(urgency) {
+    switch (urgency) {
       case 'High': return 'red';
       case 'Medium': return 'orange';
       case 'Low': return 'green';
@@ -202,11 +197,7 @@ const NGODashboard = () => {
   };
 
   // Statistics calculations
-  const totalRequests = ngoRequests.length;
-  const activeRequests = ngoRequests.filter(r => r.status === 'Active').length;
-  const completedRequests = ngoRequests.filter(r => r.status === 'Completed').length;
-  const totalResponses = ngoRequests.reduce((sum, req) => sum + req.responses, 0);
-  const unreadNotifications = notifications.filter(n => !n.read).length;
+
 
   // Filtering and sorting
   const filteredRequests = ngoRequests.filter(request => {
@@ -215,12 +206,9 @@ const NGODashboard = () => {
   });
 
   const sortedRequests = [...filteredRequests].sort((a, b) => {
-    switch(sortBy) {
+    switch (sortBy) {
       case 'date':
         return new Date(b.createdDate) - new Date(a.createdDate);
-      case 'urgency':
-        const urgencyOrder = { 'High': 3, 'Medium': 2, 'Low': 1 };
-        return urgencyOrder[b.urgency] - urgencyOrder[a.urgency];
       case 'responses':
         return b.responses - a.responses;
       default:
@@ -275,7 +263,6 @@ const NGODashboard = () => {
                   <svg className="bell-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-5 5v-5zM11 19H6.5a2.5 2.5 0 010-5H11m0 5v-5m0 5h5m-5-5V9a3 3 0 116 0v5m-6 0h6"></path>
                   </svg>
-                  <span className="notification-badge">{unreadNotifications}</span>
                 </button>
               </div>
 
@@ -317,7 +304,7 @@ const NGODashboard = () => {
       <main className="main-content">
         {/* Welcome Section */}
         <div className="welcome-section">
-          <h1 className="welcome-title">Welcome, Hope Foundation! 🏢</h1>
+          <h1 className="welcome-title">Welcome, {userData.username}! 🏢</h1>
           <p className="welcome-subtitle">Managing requests and helping communities together</p>
         </div>
 
@@ -371,49 +358,35 @@ const NGODashboard = () => {
             </div>
           </div>
 
-          {/* Total Responses */}
-          <div className="stat-card">
-            <div className="stat-content">
-              <div className="stat-info">
-                <p className="stat-label">Total Responses</p>
-                <p className="stat-value">{totalResponses}</p>
-                <p className="stat-description purple">Donor responses</p>
-              </div>
-              <div className="stat-icon purple">
-                <svg className="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
+
         </div>
 
         {/* Management Section */}
         <div className="management-section">
           <h2 className="section-title">NGO Management Dashboard</h2>
-          
+
           {/* Tab Navigation */}
           <div className="tab-navigation">
-            <button 
-              onClick={() => switchTab('overview')} 
+            <button
+              onClick={() => switchTab('overview')}
               className={`tab-button ${currentTab === 'overview' ? 'active' : ''}`}
             >
               Overview
             </button>
-            <button 
-              onClick={() => switchTab('createRequest')} 
+            <button
+              onClick={() => switchTab('createRequest')}
               className={`tab-button ${currentTab === 'createRequest' ? 'active' : ''}`}
             >
               Create Request
             </button>
-            <button 
-              onClick={() => switchTab('myRequests')} 
+            <button
+              onClick={() => switchTab('myRequests')}
               className={`tab-button ${currentTab === 'myRequests' ? 'active' : ''}`}
             >
               My Requests
             </button>
-            <button 
-              onClick={() => switchTab('notifications')} 
+            <button
+              onClick={() => switchTab('notifications')}
               className={`tab-button ${currentTab === 'notifications' ? 'active' : ''}`}
             >
               Notifications
@@ -470,24 +443,27 @@ const NGODashboard = () => {
                   {/* Request Title */}
                   <div className="form-group">
                     <label className="form-label">Request Title</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       name="title"
-                      className="form-input" 
-                      placeholder="e.g., Winter Clothes for Homeless Shelter" 
+                      className="form-input"
+                      placeholder="e.g., Winter Clothes for Homeless Shelter"
                       required
                     />
                   </div>
 
                   {/* Category Selection */}
+                  {/* Category Selection */}
                   <div className="form-group">
-                    <label className="form-label">Select Categories (Multiple allowed)</label>
+                    <label className="form-label">Select Category</label> {/* Changed label text */}
                     <div className="category-grid">
                       {categories.map(category => (
-                        <div 
+                        <div
                           key={category.id}
                           onClick={() => toggleCategory(category.id)}
                           className={`category-chip ${selectedCategories.includes(category.id) ? 'selected' : ''}`}
+                          role="radio" // Add for accessibility
+                          aria-checked={selectedCategories.includes(category.id)}
                         >
                           {category.label}
                         </div>
@@ -499,33 +475,28 @@ const NGODashboard = () => {
                   <div className="form-row">
                     <div className="form-group">
                       <label className="form-label">Quantity Needed</label>
-                      <input 
-                        type="number" 
+                      <input
+                        type="number"
                         name="quantity"
-                        min="1" 
-                        className="form-input" 
-                        placeholder="Number of items needed" 
+                        min="1"
+                        className="form-input"
+                        placeholder="Number of items needed"
                         required
                       />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Urgency Level</label>
-                      <select name="urgency" className="form-select" required>
-                        <option value="">Select urgency</option>
-                        <option value="High">High - Urgent need</option>
-                        <option value="Medium">Medium - Moderate need</option>
-                        <option value="Low">Low - Can wait</option>
-                      </select>
+
                     </div>
+
                   </div>
 
                   {/* Description */}
                   <div className="form-group">
                     <label className="form-label">Detailed Description</label>
-                    <textarea 
+                    <textarea
                       name="description"
-                      rows="4" 
-                      className="form-textarea" 
+                      rows="4"
+                      className="form-textarea"
                       placeholder="Describe what you need, why you need it, and how it will help your cause..."
                       required
                     ></textarea>
@@ -544,8 +515,8 @@ const NGODashboard = () => {
             <div className="tab-content">
               <div className="controls-section">
                 <div className="sort-filter-controls">
-                  <select 
-                    value={filterStatus} 
+                  <select
+                    value={filterStatus}
                     onChange={(e) => setFilterStatus(e.target.value)}
                     className="control-select"
                   >
@@ -553,8 +524,8 @@ const NGODashboard = () => {
                     <option value="active">Active</option>
                     <option value="completed">Completed</option>
                   </select>
-                  <select 
-                    value={sortBy} 
+                  <select
+                    value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
                     className="control-select"
                   >
@@ -580,28 +551,25 @@ const NGODashboard = () => {
                         <div className="request-info">
                           <h3 className="request-title">{request.title}</h3>
                           <div className="request-meta">
-                            <span className={`priority-badge ${request.urgency.toLowerCase()}`}>
-                              {request.urgency} Priority
-                            </span>
                             <span className={`status-badge ${getStatusColor(request.status)}`}>
                               {request.status}
                             </span>
                           </div>
                         </div>
                       </div>
-                      
+
                       <div className="request-items">
                         <div className="items-list">
-                          {request.categories.map(category => (
-                            <span key={category} className="item-tag">
-                              {categories.find(c => c.id === category)?.label || category}
+                          
+                            <span key={request.categories} className="item-tag">
+                              {request.categories}
                             </span>
-                          ))}
+                          
                         </div>
                       </div>
-                      
+
                       <p className="request-description">{request.description}</p>
-                      
+
                       <div className="request-stats">
                         <div className="stat-item">
                           <span className="stat-number">{request.responses}</span>
@@ -618,12 +586,12 @@ const NGODashboard = () => {
                       </div>
 
                       <div className="progress-bar">
-                        <div 
+                        <div
                           className="progress-fill"
                           style={{ width: `${Math.min((request.fulfilled / request.quantity) * 100, 100)}%` }}
                         ></div>
                       </div>
-                      
+
                       <div className="request-footer">
                         <span className="request-date">Created on {request.createdDate}</span>
                       </div>

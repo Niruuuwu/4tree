@@ -276,7 +276,7 @@ const AdminDashboard = () => {
 
 
         console.log(data.pendingrequests);
-        setAppReqData(data.pendingrequests)
+        
       } catch (err) {
         console.log(err.message);
       }
