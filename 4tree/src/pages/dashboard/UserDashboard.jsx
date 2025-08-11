@@ -43,63 +43,41 @@ const UserDashboard = () => {
     }
   ]);
 
-  const ngoRequests = [
-    {
-      id: 1,
-      ngoName: "Hope Foundation",
-      items: ["Books", "Clothes"],
-      quantities: { "Books": 20, "Clothes": 15 },
-      description: "Educational books for underprivileged children and winter clothes for families in need",
-      urgency: "High",
-      location: "Mumbai, Maharashtra",
-      contactPerson: "Priya Sharma",
-      phone: "+91 98765 43210"
-    },
-    {
-      id: 2,
-      ngoName: "Care & Share NGO",
-      items: ["Electronics", "Utensils"],
-      quantities: { "Electronics": 5, "Utensils": 25 },
-      description: "Working electronics for skill development center and kitchen utensils for community kitchen",
-      urgency: "Medium",
-      location: "Delhi",
-      contactPerson: "Rajesh Kumar",
-      phone: "+91 87654 32109"
-    },
-    {
-      id: 3,
-      ngoName: "Children's Welfare Society",
-      items: ["Toys", "Books"],
-      quantities: { "Toys": 30, "Books": 40 },
-      description: "Educational toys and storybooks for children's development center",
-      urgency: "Low",
-      location: "Bangalore, Karnataka",
-      contactPerson: "Meera Patel",
-      phone: "+91 76543 21098"
-    },
-    {
-      id: 4,
-      ngoName: "Green Earth Initiative",
-      items: ["Furniture", "Electronics"],
-      quantities: { "Furniture": 8, "Electronics": 3 },
-      description: "Office furniture and computers for environmental education center",
-      urgency: "High",
-      location: "Chennai, Tamil Nadu",
-      contactPerson: "Arjun Reddy",
-      phone: "+91 65432 10987"
-    },
-    {
-      id: 5,
-      ngoName: "Helping Hands Foundation",
-      items: ["Clothes", "Sports"],
-      quantities: { "Clothes": 50, "Sports": 12 },
-      description: "Clothing for homeless shelter and sports equipment for youth programs",
-      urgency: "Medium",
-      location: "Pune, Maharashtra",
-      contactPerson: "Sunita Joshi",
-      phone: "+91 54321 09876"
+  const [ngoRequests, setngoreqs] = useState([]);
+
+
+  useEffect(() => {
+    async function getngoreq() {
+      try {
+       
+        const response = await fetch(`http://localhost:8000/api/ngoreqs/${slug}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCookie('csrftoken'),
+          },
+         
+
+        });
+
+        if (!response.ok) {
+          throw new Error("User not found");
+        }
+
+        const data = await response.json();
+        setngoreqs(data.ngoreqs);
+
+
+
+
+
+      } catch (err) {
+        console.log(err.message);
+      }
     }
-  ];
+
+    getngoreq();
+  }, []);
 
   const categories = [
     { id: "Home Essentials", label: "🏠 Home Essentials" },
@@ -182,9 +160,9 @@ const UserDashboard = () => {
 
         const data = await response.json();
         setUserData(data);
-        console.log(data.donations)
+
         setDonations(data.donations)
-        console.log(data);
+
       } catch (err) {
         console.log(err.message);
       }
@@ -330,12 +308,33 @@ const UserDashboard = () => {
     }
   };
 
+  const [approvedDonations, setApprovedDonations] = useState([]);
+
   const openDonationModal = (requestId) => {
+
     const request = ngoRequests.find(req => req.id === requestId);
     setCurrentRequest(request);
     setIsDonationModalOpen(true);
     setSelectedDonationItems([]);
+
+
   };
+  useEffect(() => {
+    if (!currentRequest?.items) {
+      setApprovedDonations([]);
+      return;
+    }
+
+    const filter = (donations || []).filter(donation =>
+      donation.status === 'Approved' &&
+      typeof donation.categories === 'string' &&
+      donation.categories.trim().toLowerCase() === currentRequest.items.trim().toLowerCase()
+    );
+
+    setApprovedDonations(filter);
+  }, [currentRequest, donations]);
+
+
 
   const closeDonationModal = () => {
     setIsDonationModalOpen(false);
@@ -351,26 +350,63 @@ const UserDashboard = () => {
     );
   };
 
-  const confirmDonation = () => {
+  const confirmDonation = async () => {
     if (selectedDonationItems.length === 0) {
       alert('Please select at least one item to donate!');
       return;
     }
+    const submissionData = {
+      "donationID": selectedDonationItems,
+      "ngoReq": currentRequest.id,
+      "userslug": slug
 
-    alert(`Thank you! Your donation has been confirmed for ${currentRequest.ngoName}. They will contact you soon with pickup/drop-off details. 🎉`);
-    closeDonationModal();
+    }
+    console.log(submissionData)
+    try {
+      const response = await fetch('http://localhost:8000/api/setdonation/', {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json",
+          'X-CSRFToken': getCSRFToken(),
+        },
+
+        body: JSON.stringify(submissionData),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to submit donation');
+      }
+
+      const data = await response.json();
+
+      // Success handling
+      alert(`Thank you! Your donation has been confirmed for ${currentRequest.ngoName}. Please check your notifications pickup/drop-off details. 🎉`);
+      closeDonationModal();
+      window.location.reload();
+
+      // Optional: Redirect or update UI
+      // window.location.href = '/donations/success';
+
+    } catch (error) {
+      console.error('Submission error:', error);
+      alert(`Error submitting donation: ${error.message}`);
+    }
+
+
+  
+
+
+
   };
 
   const totalDonations = donations.length;
   const pendingApproval = donations.filter(d => d.status === 'Pending').length;
-  const acceptedDonations = donations.filter(d => d.status === 'Accepted').length;
+  const acceptedDonations = userData.acceptedDonations
   const unreadNotifications = notifications.filter(n => !n.read).length;
 
-  const approvedDonations = donations?.filter(donation =>
-    donation.status === 'Accepted' &&
-    currentRequest?.items &&
-    currentRequest.items === donation.categories
-  ) || [];
+
+
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -684,6 +720,8 @@ const UserDashboard = () => {
 
                           <h3 className="donation-title">{donation.title}</h3>
                           <p className="donation-details">Quantity: {donation.quantity} </p>
+                          
+                          <p className="donation-details">Categories: {donation.categories} </p>
                           <p className="donation-date">Submitted on {donation.submissionDate}</p>
                         </div>
                         <span className={`status-badge ${getStatusColor(donation.status)}`}>
@@ -728,9 +766,7 @@ const UserDashboard = () => {
                         <div className="request-info">
                           <h3 className="request-title">{request.ngoName}</h3>
                           <div className="request-meta">
-                            <span className={`priority-badge ${request.urgency.toLowerCase()}`}>
-                              {request.urgency} Priority
-                            </span>
+
                             <span className="location-text">📍 {request.location}</span>
                           </div>
                         </div>
@@ -739,11 +775,11 @@ const UserDashboard = () => {
                       <div className="request-items">
                         <h4 className="items-title">Items Needed:</h4>
                         <div className="items-list">
-                          {request.items.map(item => (
-                            <span key={item} className="item-tag">
-                              {item} ({request.quantities[item]} needed)
-                            </span>
-                          ))}
+
+                          <span key={request.item} className="item-tag">
+                            {request.items} needed : {request.quantities - request.recieved}
+                          </span>
+
                         </div>
                       </div>
 
@@ -818,11 +854,11 @@ const UserDashboard = () => {
                   <h3 className="ngo-name">{currentRequest.ngoName}</h3>
                   <p className="ngo-description">{currentRequest.description}</p>
                   <div className="ngo-items">
-                    {currentRequest.items.map(item => (
-                      <span key={item} className="ngo-item-tag">
-                        {item} ({currentRequest.quantities[item]} needed)
-                      </span>
-                    ))}
+
+                    <span key={currentRequest.items} className="ngo-item-tag">
+                      {currentRequest.items} needed
+                    </span>
+
                   </div>
                 </div>
 
@@ -831,10 +867,12 @@ const UserDashboard = () => {
                   {approvedDonations.length === 0 ? (
                     <div className="no-items">
                       <p>No matching approved donations found.</p>
-                      <p className="no-items-sub">Submit new donations that match the requested categories to help this NGO.</p>
+                      <p className="no-items-sub">
+                        Submit new donations that match the requested categories to help this NGO.
+                      </p>
                     </div>
                   ) : (
-                    approvedDonations.map(donation => (
+                    approvedDonations.map((donation) => (
                       <div key={donation.id} className="available-item">
                         <div className="item-content">
                           <input
@@ -845,14 +883,13 @@ const UserDashboard = () => {
                             checked={selectedDonationItems.includes(donation.id)}
                           />
                           <div className="item-details">
-                            <div className="item-photos">
-                              {donation.photos.map((photo, index) => (
-                                <span key={index} className="item-photo">{photo}</span>
-                              ))}
-                            </div>
-                            <h4 className="item-title">{donation.categories.join(', ')}</h4>
-                            <p className="item-info">Quantity: {donation.quantity} • Condition: {donation.condition}</p>
-                            <p className="item-description">{donation.description}</p>
+                            <h4 className="item-title">{donation.title}</h4>
+                            <p className="item-info">
+                              Quantity: {donation.quantity}
+                            </p>
+                            {donation.description && (
+                              <p className="item-description">{donation.description}</p>
+                            )}
                           </div>
                         </div>
                       </div>

@@ -126,6 +126,7 @@ const AdminDashboard = () => {
           ngo.id === ngoId ? updatedNgo : ngo
         ));
         updateStats(ngos.map(ngo => ngo.id === ngoId ? updatedNgo : ngo));
+        window.location.reload()
         return { success: true, data: updatedNgo };
       } else {
         const errorData = await response.json();

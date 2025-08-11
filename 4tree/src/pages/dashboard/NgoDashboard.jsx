@@ -52,9 +52,10 @@ const NGODashboard = () => {
   };
 
   
-  const totalRequests = 0;
-  const activeRequests = 0;
-  const completedRequests = 0;
+  const [totalRequests, setTotalRequests] = useState(0);
+  const [activeRequests, setactiveRequests] = useState(0);
+  const [completedRequests, setcompletedRequests] = useState(0);
+
 
   function getCookie(name) {
     let cookieValue = null;
@@ -94,9 +95,9 @@ const NGODashboard = () => {
         setNotifications(data.notifications)
         console.log(notifications)
         setNgoRequests(data.requests)
-        const totalRequests = data.totalRequests;
-        const activeRequests = data.activeRequests;
-        const completedRequests = data.completeReqs;
+        setTotalRequests(data.totalRequests);
+        setactiveRequests(data.activeRequests);
+        setcompletedRequests(data.completeRequests);
 
         console.log(data);
       } catch (err) {
