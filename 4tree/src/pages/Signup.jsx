@@ -60,11 +60,7 @@ const Signup = () => {
   return (
     <div className="signup-container">
       {/* Background decorative elements */}
-      <div className="background-elements">
-        <div className="floating-circle circle-1"></div>
-        <div className="floating-circle circle-2"></div>
-        <div className="floating-circle circle-3"></div>
-      </div>
+     
 
       <div className="signup-form-container slide-in">
         {/* Header */}

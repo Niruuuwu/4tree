@@ -46,10 +46,9 @@ const HeroSection = () => {
         </div>
 
         <div className="hero-content">
-          <h1 className="hero-quote">"No one has ever become poor by giving."</h1>
+          <h1 className="hero-quote">"Transforming Lives, Building Communities"</h1>
           <p className="hero-subtitle">
-            Your small act of kindness can change someone's life. Join thousands
-            of compassionate people making a difference.
+          Join us in creating lasting change through education, healthcare, and community development programs that empower individuals and strengthen communities worldwide.
           </p>
           <a href="/signup" className="hero-donate-btn">
             <svg className="heart-icon" viewBox="0 0 24 24">
@@ -68,17 +67,20 @@ const HeroSection = () => {
         <h2 className="worker-section-title">Meet Our Ground Heroes</h2>
         <div className="worker-card-container">
           <div className="worker-card">
-            <img src="/images/worker1.jpg" alt="NGO Worker 1" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1eaC0Ys3z5fgkK7eAecqgloHyvoo-QmMa6g&s" alt="NGO Worker 1" />
+          
             <h3>Food Distribution</h3>
             <p>Helping the needy with nutritious meals across villages and cities.</p>
           </div>
           <div className="worker-card">
-            <img src="/images/worker2.jpg" alt="NGO Worker 2" />
+            <img src="https://give.do/blog/wp-content/uploads/2023/10/Rural-Health-Care-Foundation-an-NGO-in-Kolkata-bridging-the-healthcare-gap.jpg" alt="NGO Worker 2" />
+           
             <h3>Medical Support</h3>
             <p>Providing essential care and first aid in rural areas and slums.</p>
           </div>
           <div className="worker-card">
-            <img src="/images/worker3.jpg" alt="NGO Worker 3" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEdSQ0o599wjKOkaPulmZHq0MtaM7MIcjUc8nidXlQ_LY8WHDTFg90FtLd_zpMv5610Zw&usqp=CAU" alt="NGO Worker 3" />
+          
             <h3>Education Drives</h3>
             <p>Spreading awareness, books, and basic schooling for children.</p>
           </div>

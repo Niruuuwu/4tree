@@ -9,6 +9,15 @@
   background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
   position: relative;
   overflow: hidden;
+
+  position: relative;
+  overflow: hidden;
+  background: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  
 }
 
 /* Background Elements */
@@ -19,38 +28,14 @@
   pointer-events: none;
 }
 
-.floating-circle {
-  position: absolute;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-}
 
-.circle-1 {
-  top: 5rem;
-  left: 5rem;
-  width: 8rem;
-  height: 8rem;
-  animation: float 6s ease-in-out infinite;
-}
 
-.circle-2 {
-  top: 10rem;
-  right: 8rem;
-  width: 6rem;
-  height: 6rem;
-  animation: float 6s ease-in-out infinite -2s;
-}
 
-.circle-3 {
-  bottom: 8rem;
-  left: 25%;
-  width: 10rem;
-  height: 10rem;
-  animation: float 6s ease-in-out infinite -4s;
-}
 
 /* Form Container */
 .signup-form-container {
+  height: 150%;
+  background: radial-gradient(circle, rgba(76, 175, 80, 0.05) 0%, transparent 60%);
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -59,6 +44,8 @@
   width: 100%;
   max-width: 28rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  background:transparent  ;
+  background: rgba(255, 255, 255, 0.6);
 }
 
 /* Header */

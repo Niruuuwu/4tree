@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './NgoDashboard.css';
 import { useParams } from 'react-router-dom';
+import logo from '../../assets/logo.jpeg';
 
 const NGODashboard = () => {
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
@@ -242,15 +243,13 @@ const NGODashboard = () => {
         <div className="navbar-content">
           <div className="navbar-inner">
             {/* Logo */}
-            <div className="logo-section">
+            <div className="logo-section" style={{ position: 'absolute', left: 25, top: 19 }}>
               <div className="logo-container">
                 <div className="logo-icon">
-                  <svg className="heart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                  </svg>
+                <img src={logo} alt="Logo" width="40" height="40" style={{position:'fixed'}} />
                 </div>
                 <div className="logo-text">
-                  <span className="logo-title">EcoConnect</span>
+                  <span className="logo-title">4tree</span>
                   <span className="logo-subtitle">NGO Portal</span>
                 </div>
               </div>
@@ -259,16 +258,16 @@ const NGODashboard = () => {
             {/* Notifications & Profile */}
             <div className="nav-actions">
               {/* Notifications Bell */}
-              <div className="notification-bell">
+              {/* <div className="notification-bell">
                 <button className="bell-button">
                   <svg className="bell-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-5 5v-5zM11 19H6.5a2.5 2.5 0 010-5H11m0 5v-5m0 5h5m-5-5V9a3 3 0 116 0v5m-6 0h6"></path>
                   </svg>
                 </button>
-              </div>
+              </div> */}
 
               {/* Profile Dropdown */}
-              <div className="profile-dropdown-container">
+              <div className="profile-dropdown-container"style={{ position: 'absolute', right: 30, top: '25%', zIndex: 1000, }}>
                 <button onClick={toggleProfileDropdown} className="profile-button">
                   <svg className="profile-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
@@ -310,7 +309,12 @@ const NGODashboard = () => {
         </div>
 
         {/* Stats Cards */}
-        <div className="stats-grid">
+        <div className="stats-grid"style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, 1fr)',
+    gap: '1.5rem',
+    margin: '2rem'
+  }}>
           {/* Total Requests */}
           <div className="stat-card">
             <div className="stat-content">
