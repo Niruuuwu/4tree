@@ -100,7 +100,7 @@ def getreq(request):
 @permission_classes([AllowAny])
 def getappreq(request):
     print("here")
-    requests=donation.objects.filter(verified="Approved")
+    requests=donation.objects.filter(verified="Approved").order_by("-id")
     print(requests.first().title)
     rlist=[]
     for r in requests:
@@ -132,12 +132,13 @@ def changereq(request):
         Donation.verified=stat
         Donation.save()
         print(Donation.verified)
-        if(stat=="rejected"):
+        if(stat=="Rejected"):
+            print("here with msg")
             rejection_reason=request.data.get("rejection_reason")
             Donation.rejectionReason=rejection_reason
             Donation.save()
             message="Your Request has been rejected\n Reason: "+ rejection_reason
-
+            print("here with msg"+ message)
             Notification=notification.objects.create(user=Donation.user,message=message,title="Request Rejected",type='rejected')
             response_data = {
                             'success': True,

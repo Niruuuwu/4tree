@@ -25,8 +25,8 @@ def get_ngoeverything(request, slug):
         user = customuser.objects.filter(slug=slug).first()
         Ngo=ngo.objects.filter(user=user).first()
 
-        ngoreq=ngorequests.objects.filter(ngo=Ngo)
-        notis=notification.objects.filter(user=user)
+        ngoreq=ngorequests.objects.filter(ngo=Ngo).order_by('-id')
+        notis=notification.objects.filter(user=user).order_by("-id")
         
         totalReqs=ngoreq.count()
         activeReqs=ngoreq.filter(stats='pending')
@@ -137,7 +137,7 @@ def create_ngo_request(request,slug):
                 recieved=recieved
             )
             new_request.save()
-            noti=notification.objects.create(user=ngo_user,type="info",title="Donation Request Submitted",message="Your Donation Request has been submitted and can now be contributed to by the users!")
+            noti=notification.objects.create(user=ngo_user,type="info",title="Donation Request Submitted",message=f"Your Donation Request {title} has been submitted and can now be contributed to by the users!")
 
             return Response({'message': 'Donation submitted successfully'}, status=201)
         

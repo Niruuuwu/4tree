@@ -26,7 +26,7 @@ class donation(models.Model):
     submittedon=models.DateField(default=date.today)
     description=models.CharField(blank=True,null=True)
     donationdate = models.DateField(default=date.today, blank=True, null=True)
-    ngo=models.OneToOneField(ngo,on_delete=models.CASCADE,blank=True,null=True)
+    ngo=models.ForeignKey(ngo,on_delete=models.CASCADE,blank=True,null=True)
     rejectionReason=models.CharField(blank=True,null=True)
 
 class notification(models.Model):
