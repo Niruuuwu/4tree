@@ -1311,3 +1311,100 @@ body {
     text-align: center;
   }
 }
+/* Container Styling */
+.tab-content {
+  padding: 1.5rem;
+  background: #f9fafc;
+  min-height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Title */
+.form-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2b3a67;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #d1d5db;
+  padding-bottom: 0.5rem;
+}
+
+/* Card Container - Vertical stacking */
+.donation-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space between each card */
+}
+
+/* Card Styling - Horizontal content */
+.donation-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.donation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Text Section */
+.card-details {
+  flex: 1;
+}
+
+.card-details p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.card-details strong {
+  color: #1f2937;
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Accept Button */
+.accept-btn {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.accept-btn:hover {
+  background: linear-gradient(135deg, #45a049, #3e8e41);
+}
+
+/* Decline Button */
+.decline-btn {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.decline-btn:hover {
+  background: linear-gradient(135deg, #d32f2f, #b71c1c);
+}

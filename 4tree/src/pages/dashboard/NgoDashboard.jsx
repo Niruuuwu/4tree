@@ -396,6 +396,13 @@ const NGODashboard = () => {
             >
               Notifications
             </button>
+
+            <button
+    onClick={() => switchTab('donationStatus')}
+    className={`tab-button ${currentTab === 'donationStatus' ? 'active' : ''}`}
+  >
+    Donation Status
+  </button>
           </div>
 
           {/* Overview Tab */}
@@ -635,6 +642,34 @@ const NGODashboard = () => {
               </div>
             </div>
           )}
+
+          {/* Donation Status Section */}
+{currentTab === 'donationStatus' && (
+  <div className="tab-content">
+    <div className="form-container">
+      <h3 className="form-title">Donation Status</h3>
+
+      <div className="donation-cards">
+        {/* Example cards — replace with dynamic data */}
+        {[1, 2, 3].map((item, index) => (
+          <div key={index} className="donation-card">
+            <p><strong>NGO Name:</strong> Helping Hands</p>
+            <p><strong>Username:</strong> John Doe</p>
+            <p><strong>Contact:</strong> +91 9876543210</p>
+            <p><strong>Last Date of Donating:</strong> 15 Aug 2025</p>
+            <p><strong>Delivered:</strong> Pending</p>
+
+            <div className="button-group">
+              <button className="accept-btn">Accept</button>
+              <button className="decline-btn">Decline</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
         </div>
       </main>
     </div>
